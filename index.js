@@ -30,13 +30,15 @@ app.use(bodyParser.urlencoded({ extended: true }));
 connectDB();
 
 // Middlewares
-app.use(cors({
-  origin: [
-    'https://ecom-admin-51da0.web.app',
-    'https://hms-software-c541f.web.app',
-  ],
-  credentials: true
-}));
+app.use(cors());
+
+// app.use(cors({
+//   origin: [
+//     'https://ecom-admin-51da0.web.app',
+//     'https://hms-software-c541f.web.app',
+//   ],
+//   credentials: true
+// }));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
