@@ -1,0 +1,361 @@
+# API Endpoints Documentation
+
+Base URL: http://localhost:5000
+
+---
+
+## 1. Authentication (/api/auth)
+
+- **Register User**
+  - URL: `POST /api/auth/register`
+  - Access: Public
+  - Payload:
+    ```json
+    {
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john@example.com",
+      "phoneNumber": "9876543210",
+      "password": "password123",
+      "roleName": "SA"
+    }
+    ```
+
+- **Login User**
+  - URL: `POST /api/auth/login`
+  - Access: Public
+  - Payload:
+    ```json
+    {
+      "identifier": "john@example.com", 
+      "password": "password123"
+    }
+    ```
+
+- **Get Profile**
+  - URL: `GET /api/auth/me`
+  - Access: Private (Requires Token)
+
+- **Get All Users**
+  - URL: `GET /api/auth/users`
+  - Access: Private (SA)
+
+---
+
+## 2. Image Upload (/api/images)
+
+- **Upload Single Image**
+  - URL: `POST /api/images/upload-single`
+  - Access: Public
+  - Payload: `form-data` (key: `image`, type: `File`)
+
+- **Upload Multiple Images**
+  - URL: `POST /api/images/upload-multiple`
+  - Access: Public
+  - Payload: `form-data` (key: `images`, type: `File`, multiple supported)
+
+- **Delete Image**
+  - URL: `DELETE /api/images/delete-image/:id`
+  - Access: Public
+  - Payload:
+    ```json
+    {
+      "public_id": "YOUR_IMAGE_PUBLIC_ID"
+    }
+    ```
+
+---
+
+## 3. Banners (/api/banners)
+
+- **Create Banner**
+  - URL: `POST /api/banners`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "webBanner": "url",
+      "webBannerPublicId": "id",
+      "mobileBanner": "url",
+      "mobileBannerPublicId": "id",
+      "btnText": "View",
+      "btnColor": "#000",
+      "btnTextClr": "#fff",
+      "btnPosition": "middle-center",
+      "redirectionLink": "url",
+      "fromDate": "2024-01-01",
+      "toDate": "2024-02-01",
+      "isActive": true
+    }
+    ```
+
+- **Get All Banners**
+  - URL: `GET /api/banners`
+  - Access: Public
+
+- **Get Banner by ID**
+  - URL: `GET /api/banners/:id`
+  - Access: Public
+
+- **Update Banner**
+  - URL: `PUT /api/banners/:id`
+  - Access: Private (SA)
+
+- **Delete Banner**
+  - URL: `DELETE /api/banners/:id`
+  - Access: Private (SA)
+
+---
+
+## 4. Services (/api/services)
+
+- **Create Service**
+  - URL: `POST /api/services`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "name": "Service Name",
+      "subText": "Sub Text",
+      "description": "Description",
+      "subServices": [{ "name": "Sub 1", "description": "Desc 1" }],
+      "cardImage": "url",
+      "cardImagePublicID": "id",
+      "breadcrumbImage": "url",
+      "breadcrumbImagePublicID": "id",
+      "youtubeLinks": ["url"],
+      "isActive": true
+    }
+    ```
+
+- **Get All Services**
+  - URL: `GET /api/services`
+  - Access: Public
+
+- **Get Service by ID**
+  - URL: `GET /api/services/:id`
+  - Access: Public
+
+- **Update Service**
+  - URL: `PUT /api/services/:id`
+  - Access: Private (SA)
+
+- **Delete Service**
+  - URL: `DELETE /api/services/:id`
+  - Access: Private (SA)
+
+---
+
+## 5. Gallery (/api/gallery)
+
+- **Add to Gallery**
+  - URL: `POST /api/gallery`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "images": [
+        {
+          "url": "url1",
+          "public_id": "id1",
+          "module": "gallery",
+          "servID": "ObjectId",
+          "subServID": "String"
+        }
+      ]
+    }
+    ```
+
+- **Get Gallery**
+  - URL: `GET /api/gallery`
+  - Access: Public
+
+- **Update Gallery**
+  - URL: `PUT /api/gallery/:id`
+  - Access: Private (SA)
+
+- **Delete from Gallery**
+  - URL: `DELETE /api/gallery/:id`
+  - Access: Private (SA)
+
+---
+
+## 6. Reviews (/api/reviews)
+
+- **Create Review**
+  - URL: `POST /api/reviews`
+  - Access: Public
+  - Payload:
+    ```json
+    {
+      "name": "Jane Smith",
+      "image": "url",
+      "stars": 5,
+      "place": "Place Name",
+      "description": "Review text",
+      "isActive": true
+    }
+    ```
+
+- **Get All Reviews**
+  - URL: `GET /api/reviews`
+  - Access: Public
+
+- **Get Review by ID**
+  - URL: `GET /api/reviews/:id`
+  - Access: Public
+
+- **Update Review**
+  - URL: `PUT /api/reviews/:id`
+  - Access: Private (SA)
+
+- **Delete Review**
+  - URL: `DELETE /api/reviews/:id`
+  - Access: Private (SA)
+
+---
+
+## 7. Bookings (/api/bookings)
+
+- **Create Booking**
+  - URL: `POST /api/bookings`
+  - Access: Public
+  - Payload:
+    ```json
+    {
+      "customerName": "John Doe",
+      "customerEmail": "john@example.com",
+      "customerPhone": "9876543210",
+      "servID": "ObjectId",
+      "subServID": "String",
+      "bookingDate": "2024-02-14",
+      "notes": "Wedding photography session"
+    }
+    ```
+
+- **Get All Bookings**
+  - URL: `GET /api/bookings`
+  - Access: Private (SA)
+
+- **Get Booking by ID**
+  - URL: `GET /api/bookings/:id`
+  - Access: Private (SA)
+
+---
+
+## 8. Contact (/api/contact)
+
+- **Submit Contact Request**
+  - URL: `POST /api/contact`
+  - Access: Public
+  - Payload:
+    ```json
+    {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "message": "Enquiry about packages"
+    }
+    ```
+
+- **Get All Requests**
+  - URL: `GET /api/contact`
+  - Access: Private (SA)
+
+---
+
+## 9. Subscription Plans (/api/subscription-plans)
+
+- **Create Plan**
+  - URL: `POST /api/subscription-plans`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "name": "Classic",
+      "price": "₹12,999",
+      "description": "Description",
+      "popular": true,
+      "features": ["Feature 1", "Feature 2"],
+      "servID": "ObjectId",
+      "isActive": true
+    }
+    ```
+
+- **Get All Plans**
+  - URL: `GET /api/subscription-plans`
+  - Access: Public
+
+- **Get Plans by Service**
+  - URL: `GET /api/subscription-plans/service/:serviceID`
+  - Access: Public
+
+---
+
+## 10. Team (/api/team)
+
+- **Create Team Member**
+  - URL: `POST /api/team`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "name": "James Anderson",
+      "role": "Lead Photographer",
+      "image": "url",
+      "publicImageID": "id",
+      "description": "Bio text",
+      "bio": "Full bio...",
+      "isActive": true
+    }
+    ```
+
+- **Get All Members**
+  - URL: `GET /api/team`
+  - Access: Public
+
+---
+
+## 11. Videos (/api/videos)
+
+- **Add Video**
+  - URL: `POST /api/videos`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "videoID": "8vo3DIU2Izg",
+      "title": "Kids Fun Session",
+      "servID": "ObjectId",
+      "url": "optional_url",
+      "isActive": true
+    }
+    ```
+
+- **Get Videos by Service**
+  - URL: `GET /api/videos/service/:serviceID`
+  - Access: Public
+
+---
+
+## 12. Testimonials (/api/testimonials)
+
+- **Add Testimonial**
+  - URL: `POST /api/testimonials`
+  - Access: Private (SA)
+  - Payload:
+    ```json
+    {
+      "name": "Priya Sharma",
+      "role": "Wedding Client",
+      "content": "Great experience!",
+      "rating": 5,
+      "image": "url",
+      "publicImageID": "id",
+      "servID": "optional_ObjectId",
+      "isActive": true
+    }
+    ```
+
+- **Get All Testimonials**
+  - URL: `GET /api/testimonials`
+  - Access: Public

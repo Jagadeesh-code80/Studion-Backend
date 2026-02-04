@@ -1,0 +1,136 @@
+{
+    "info": {
+        "_postman_id": "a1b2c3d4-e5f6-4g7h-8i9j-k0l1m2n3o4p5",
+        "name": "Image Upload API",
+        "description": "API collection for multiple image uploads to Cloudinary and deletion from MongoDB & Cloudinary.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Upload Single Image",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "image",
+                            "type": "file",
+                            "src": [],
+                            "description": "Select a single image file"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/images/upload-single",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "images",
+                        "upload-single"
+                    ]
+                },
+                "description": "Uploads a single image to Cloudinary and saves its details in MongoDB."
+            },
+            "response": []
+        },
+        {
+            "name": "Upload Multiple Images",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "images",
+                            "type": "file",
+                            "src": [],
+                            "description": "Select multiple image files"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/images/upload-multiple",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "images",
+                        "upload-multiple"
+                    ]
+                },
+                "description": "Uploads multiple images to Cloudinary and saves their details in MongoDB."
+            },
+            "response": []
+        },
+        {
+            "name": "Delete Image",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"public_id\": \"YOUR_IMAGE_PUBLIC_ID\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/api/images/delete-image/:id",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "images",
+                        "delete-image",
+                        ":id"
+                    ],
+                    "variable": [
+                        {
+                            "key": "id",
+                            "value": "YOUR_DOCUMENT_ID"
+                        }
+                    ]
+                },
+                "description": "Deletes a specific image from Cloudinary using its public_id and removes the reference from MongoDB using the document id."
+            },
+            "response": []
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5000",
+            "type": "string"
+        }
+    ]
+}
